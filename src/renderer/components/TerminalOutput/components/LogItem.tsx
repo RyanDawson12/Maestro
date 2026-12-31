@@ -477,6 +477,13 @@ const LogItemInner = memo(
 		// entry above it; one taken as a follow-up stands alone.
 		const isSteered = isUserMessage && isAIMode && Boolean(log.steered);
 		const isStitchedSteer = isSteered && steerJoinsRunningTurn(log);
+		const isUnboxedAiReply =
+			!studio &&
+			isAIMode &&
+			!isUserMessage &&
+			!log.metadata?.crossAgent &&
+			log.source !== 'stderr' &&
+			log.source !== 'error';
 
 		// An AI-command entry is a header pill plus an ordinary prompt body. The
 		// body is authored markdown like any other chat message, so it goes through
@@ -807,29 +814,37 @@ const LogItemInner = memo(
 					/>
 				)}
 				<div
-					className={`flex-1 min-w-0 p-4 pb-10 rounded-xl border ${isReversed ? 'rounded-tr-none' : 'rounded-tl-none'} relative overflow-hidden ${isCrossAgentStreaming ? 'animate-status-glow' : ''}`}
+					className={
+						isUnboxedAiReply
+							? `flex-1 min-w-0 py-1 pb-8 relative overflow-hidden ${isCrossAgentStreaming ? 'animate-status-glow' : ''}`
+							: `flex-1 min-w-0 p-4 pb-10 rounded-xl border ${isReversed ? 'rounded-tr-none' : 'rounded-tl-none'} relative overflow-hidden ${isCrossAgentStreaming ? 'animate-status-glow' : ''}`
+					}
 					data-log-bubble
 					style={{
-						backgroundColor: crossAgent
-							? crossAgentBubbleBg
-							: isUserMessage
-								? isAIMode
-									? `color-mix(in srgb, ${theme.colors.accent} 20%, ${theme.colors.bgSidebar})`
-									: `color-mix(in srgb, ${theme.colors.accent} 15%, ${theme.colors.bgActivity})`
-								: log.source === 'stderr' || log.source === 'error'
-									? `color-mix(in srgb, ${theme.colors.error} 8%, ${theme.colors.bgActivity})`
-									: isAIMode
-										? theme.colors.bgActivity
-										: 'transparent',
-						borderColor: crossAgent
-							? crossAgentBubbleBorder
-							: isStitchedSteer
-								? theme.colors.accent + 'AA'
-								: isUserMessage && isAIMode
-									? theme.colors.accent + '40'
+						backgroundColor: isUnboxedAiReply
+							? 'transparent'
+							: crossAgent
+								? crossAgentBubbleBg
+								: isUserMessage
+									? isAIMode
+										? `color-mix(in srgb, ${theme.colors.accent} 20%, ${theme.colors.bgSidebar})`
+										: `color-mix(in srgb, ${theme.colors.accent} 15%, ${theme.colors.bgActivity})`
 									: log.source === 'stderr' || log.source === 'error'
-										? theme.colors.error
-										: theme.colors.border,
+										? `color-mix(in srgb, ${theme.colors.error} 8%, ${theme.colors.bgActivity})`
+										: isAIMode
+											? theme.colors.bgActivity
+											: 'transparent',
+						borderColor: isUnboxedAiReply
+							? 'transparent'
+							: crossAgent
+								? crossAgentBubbleBorder
+								: isStitchedSteer
+									? theme.colors.accent + 'AA'
+									: isUserMessage && isAIMode
+										? theme.colors.accent + '40'
+										: log.source === 'stderr' || log.source === 'error'
+											? theme.colors.error
+											: theme.colors.border,
 						// Drives the accent hue of the streaming pulse (.animate-status-glow).
 						...(isCrossAgentStreaming
 							? ({ '--status-glow-color': theme.colors.accent } as React.CSSProperties)

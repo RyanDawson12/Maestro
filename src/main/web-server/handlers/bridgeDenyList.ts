@@ -72,7 +72,7 @@ const METHODS: Record<string, string> = {
 	feedback:
 		'check-gh-auth compose-prompt drafts:delete drafts:list drafts:save get-conversation-prompt gh-login-command issues:delete issues:list issues:refresh-states list-accounts remember-account search-issues submit submit-conversation subscribe-issue',
 	fonts: 'detect',
-	fs: 'cancelReadFile compressFolder copyPath countItems delete deleteMany directoryInfo directorySize downloadRemoteFile fetchImageAsBase64 homeDir listTreeBatchRemote listTreeRemote mkdir readDir readDirTree readFile rename stat writeFile writeImageFile',
+	fs: 'cancelReadFile compressFolder copyPath countItems delete deleteMany directoryInfo directorySize downloadRemoteFile fetchImageAsBase64 getQuickChatDir homeDir listTreeBatchRemote listTreeRemote mkdir readDir readDirTree readFile rename stat writeFile writeImageFile',
 	git: 'branch branches cancelCommand checkGhCli checkoutBranch commitAll commitCount createGist createPR diff getDefaultBranch getRepoRoot graph info init isRepo listWorktrees log numstat remote removeWorktree revert reviewDiff runCommand scanWorktreeDirectory show showFile stage status statusSummaryBatch switch tags unstage unwatchWorktreeDirectory watchWorktreeDirectory worktreeCheckout worktreeInfo worktreeRemovalStatus worktreeRunSetup worktreeSetup',
 	groupChat:
 		'addHistoryEntry addParticipant appendMessage archive clearHistory create delete deleteHistoryEntry getHistory getHistoryFilePath getImages getMessages getModeratorSessionId getQueue list load queueAdd queueEdit queueRemove queueReorder queueResume queueSteer removeParticipant rename reportAutoRunComplete resetParticipantContext saveImage sendToModerator sendToParticipant startModerator steerNew stopAll stopModerator submitMessage update workflowAction',
@@ -126,7 +126,7 @@ const METHODS: Record<string, string> = {
 		'clear-initialization-result clear-old-data end-autorun export get-aggregation get-autorun-sessions get-autorun-tasks get-database-size get-delegation-by-day get-delegation-totals get-earliest-timestamp get-initialization-result get-pianola get-resilience get-season-review get-session-lifecycle get-shortcut-usage-by-day get-shortcut-usage-total get-stats get-token-usage get-wizard-runs record-image-annotation record-query record-resilience record-session-closed record-session-created record-shortcut-usage record-task record-wizard-run start-autorun',
 	symphony:
 		'cancel checkPRStatuses clearCache cloneRepo complete createDraftPR fetchDocumentContent getActive getCompleted getIssueCounts getIssues getRegistry getState getStats manualCredit registerActive start startContribution syncContribution updateStatus',
-	tabNaming: 'generateTabName',
+	tabNaming: 'generateTabName matchExistingWorkspace suggestAgentWorkspace',
 	tabs: 'aiTabClosed',
 	tempfile: 'delete read write',
 	// claimAutoRunStart / releaseAutoRunStartClaim serialize Auto Run starts across every

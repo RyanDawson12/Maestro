@@ -1,6 +1,7 @@
 export { AutoOptimizeSection } from './AutoOptimizeSection';
 export { BrowserSection } from './BrowserSection';
 export { ConductorProfileSection } from './ConductorProfileSection';
+export { DefaultWorkingFolderSection } from './DefaultWorkingFolderSection';
 export { GitHubCliSection } from './GitHubCliSection';
 export { GlobalHotkeySection } from './GlobalHotkeySection';
 export { HistorySection } from './HistorySection';

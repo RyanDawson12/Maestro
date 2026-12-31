@@ -2769,6 +2769,7 @@ function MaestroConsoleInner() {
 		showConfirmation,
 		inputRef,
 		setCreateGroupModalOpen,
+		processInputRef,
 	});
 
 	const handleCloseGroupCreation = useCallback(() => {

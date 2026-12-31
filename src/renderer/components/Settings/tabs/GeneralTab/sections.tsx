@@ -39,6 +39,7 @@ import {
 	AutoOptimizeSection,
 	BrowserSection,
 	ConductorProfileSection,
+	DefaultWorkingFolderSection,
 	GitHubCliSection,
 	GlobalHotkeySection,
 	HistorySection,
@@ -723,6 +724,11 @@ export const GENERAL_SECTIONS: readonly SettingsSectionDef[] = [
 		key: 'privacy',
 		settingIds: ['general-crash-reporting', 'general-user-journey'],
 		Component: Privacy,
+	},
+	{
+		key: 'defaultWorkingFolder',
+		settingIds: ['general-default-working-folder'],
+		Component: DefaultWorkingFolderSection,
 	},
 	{
 		key: 'selfImproveLoop',

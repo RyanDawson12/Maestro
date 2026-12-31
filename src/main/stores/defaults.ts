@@ -17,6 +17,7 @@ import {
 	DEFAULT_SELF_IMPROVE_MAX_REFINEMENTS,
 	DEFAULT_SELF_IMPROVE_MODE,
 } from '../../shared/selfImprove';
+import { DEFAULT_WORKING_FOLDER } from '../../shared/quickAgentDefaults';
 
 import type {
 	MaestroSettings,
@@ -200,6 +201,9 @@ export const SETTINGS_DEFAULTS: MaestroSettings = {
 	shareBrowserSession: true,
 	selfImproveMode: DEFAULT_SELF_IMPROVE_MODE,
 	selfImproveMaxRefinements: DEFAULT_SELF_IMPROVE_MAX_REFINEMENTS,
+	defaultWorkingFolder: DEFAULT_WORKING_FOLDER,
+	lastUsedAgentId: null,
+	lastUsedAgentModel: {},
 };
 
 export const SESSIONS_DEFAULTS: SessionsData = {

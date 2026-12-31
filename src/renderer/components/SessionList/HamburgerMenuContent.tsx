@@ -5,6 +5,7 @@ import {
 	Lightbulb,
 	Wand2,
 	Plus,
+	FolderPlus,
 	Settings,
 	Keyboard,
 	ScanEye,
@@ -77,6 +78,7 @@ const HEADER_PADDING = 'px-3 pt-2.5 pb-0.5';
 interface HamburgerMenuContentProps {
 	theme: Theme;
 	onNewAgentSession?: () => void;
+	onCreateNewGroup?: () => void;
 	openWizard?: () => void;
 	startTour?: () => void;
 	setMenuOpen: (open: boolean) => void;
@@ -200,6 +202,7 @@ export function sortFeatureEntries<T extends { label: string }>(entries: T[]): T
 export function HamburgerMenuContent({
 	theme,
 	onNewAgentSession,
+	onCreateNewGroup,
 	openWizard,
 	startTour,
 	setMenuOpen,
@@ -417,6 +420,15 @@ export function HamburgerMenuContent({
 					description="Create a new agent session"
 					onSelect={select(onNewAgentSession)}
 					shortcut={shortcuts.newInstance?.keys}
+				/>
+			)}
+			{onCreateNewGroup && (
+				<MenuRow
+					theme={theme}
+					icon={FolderPlus}
+					label="New Group"
+					description="Organize agents into a group"
+					onSelect={select(onCreateNewGroup)}
 				/>
 			)}
 			{openWizard && (

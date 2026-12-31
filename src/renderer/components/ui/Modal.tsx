@@ -260,6 +260,8 @@ export interface ModalProps {
 	cardTestId?: string;
 	/** Optional keydown handler invoked on the modal container (in addition to Tab focus-trap). */
 	onKeyDown?: (e: React.KeyboardEvent<HTMLDivElement>) => void;
+	/** Optional decorative backdrop content rendered behind the modal card (pointer-events-none). */
+	backdropContent?: ReactNode;
 }
 
 /**
@@ -305,6 +307,7 @@ export function Modal({
 	headerIcon,
 	headerVariant = 'dialog',
 	headerActions,
+	backdropContent,
 	width = 400,
 	scaleWidthWithFont = true,
 	maxWidthCss = '95vw',
@@ -475,6 +478,7 @@ export function Modal({
 			}}
 			data-testid={testId}
 		>
+			{!isFloating && backdropContent}
 			<div
 				ref={setCardRef}
 				tabIndex={-1}
