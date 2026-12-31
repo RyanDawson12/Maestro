@@ -39,6 +39,7 @@ import {
 	DEFAULT_BROWSER_TAB_URL,
 	getBrowserTabTitle,
 	resolveBrowserTabNavigationTarget,
+	resolveEffectiveBrowserTabPartition,
 	toWebviewSrc,
 } from '../../utils/browserTabPersistence';
 import { isWebDesktop } from '../../utils/runtimeContext';
@@ -1289,13 +1290,15 @@ const NativeBrowserTabView = React.memo(
 		// Only coworking agents read browser tabs, so the visibility toggle
 		// exists only while the Coworking Encore Feature is on.
 		const coworkingEnabled = useSettingsStore((s) => s.encoreFeatures.coworking === true);
+		const shareBrowserSession = useSettingsStore((s) => s.shareBrowserSession);
+		const effectivePartition = resolveEffectiveBrowserTabPartition(tab, shareBrowserSession);
 
 		const handleToggleHiddenFromAgent = useCallback(() => {
 			onUpdateTab(tab.id, { hiddenFromAgent: !tab.hiddenFromAgent });
 		}, [onUpdateTab, tab.id, tab.hiddenFromAgent]);
 
 		const handleClearSessionData = useCallback(() => {
-			const partition = tab.partition;
+			const partition = effectivePartition;
 			if (!partition) return;
 			if (!clearArmed) {
 				setClearArmed(true);
@@ -1329,7 +1332,7 @@ const NativeBrowserTabView = React.memo(
 					);
 				}
 			})();
-		}, [clearArmed, tab.partition]);
+		}, [clearArmed, effectivePartition]);
 
 		return (
 			<div className="flex-1 min-h-0 flex flex-col" data-testid="browser-tab-view">
@@ -1486,7 +1489,7 @@ const NativeBrowserTabView = React.memo(
 						<button
 							type="button"
 							onClick={handleClearSessionData}
-							disabled={!tab.partition}
+							disabled={!effectivePartition}
 							className="flex items-center justify-center w-8 h-8 rounded transition-colors disabled:opacity-40"
 							style={{
 								color: clearArmed ? theme.colors.error : theme.colors.textDim,
@@ -1532,6 +1535,7 @@ const NativeBrowserTabView = React.memo(
 							data-viewport-preset={viewportPreset}
 						>
 							<webview
+								key={effectivePartition ?? 'default'}
 								ref={(element) => {
 									webviewRef.current = element as unknown as ElectronWebviewElement | null;
 								}}
@@ -1541,7 +1545,7 @@ const NativeBrowserTabView = React.memo(
 								style={{ backgroundColor: theme.colors.bgMain }}
 								className="w-full h-full border-0"
 								data-maestro-browser-tab={tab.id}
-								partition={tab.partition}
+								partition={effectivePartition}
 								src={initialSrcRef.current}
 							/>
 							{designModeArmed ? (

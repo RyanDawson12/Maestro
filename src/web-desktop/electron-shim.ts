@@ -46,6 +46,10 @@ const UNCERTAIN_SUBMISSION_KEY = 'maestro:web-desktop:uncertain-submission:v3';
 // non-prefixed query methods below are explicit exceptions, not error filters.
 const READ_ONLY_CHANNELS = new Set([
 	'plugins:contributions',
+	'devServer:detect',
+	'devServer:getLogs',
+	'devServer:list',
+	'selfImprove:getState',
 	'agentRun:events',
 	'agentRun:show',
 	'campaign:show',

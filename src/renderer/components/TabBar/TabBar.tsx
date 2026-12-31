@@ -36,6 +36,7 @@ import { BrowserTabItem } from './BrowserTabItem';
 import { FileTab } from './FileTab';
 import { TerminalTabItem } from './TerminalTabItem';
 import { GroupTabChip } from './GroupTabChip';
+import { DevServerTabChips } from './DevServerTabChips';
 import { NewTabPopover } from './NewTabPopover';
 import { SearchPopover } from './SearchPopover';
 import { StudioTabOverflowMenu, type StudioTabOverflowItem } from './StudioTabOverflowMenu';
@@ -1591,6 +1592,14 @@ function TabBarInner({
 					onSelect={handleOverflowSelect}
 				/>
 			)}
+
+			{/* Dedicated dev-site chip for running dev servers on this agent */}
+			<DevServerTabChips
+				sessionId={sessionId}
+				theme={theme}
+				activeBrowserTabId={activeBrowserTabId}
+				onBrowserTabSelect={onBrowserTabSelect}
+			/>
 
 			{/* New tab button + popover */}
 			<NewTabPopover

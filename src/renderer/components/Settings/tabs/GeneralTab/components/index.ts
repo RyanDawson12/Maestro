@@ -1,3 +1,4 @@
+export { AutoOptimizeSection } from './AutoOptimizeSection';
 export { BrowserSection } from './BrowserSection';
 export { ConductorProfileSection } from './ConductorProfileSection';
 export { GitHubCliSection } from './GitHubCliSection';

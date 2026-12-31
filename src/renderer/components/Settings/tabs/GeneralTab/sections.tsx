@@ -36,6 +36,7 @@ import {
 import { SettingsSectionHeading } from '../../SettingsSectionHeading';
 import type { SettingsSectionDef, SettingsSectionProps } from '../../settingsSections';
 import {
+	AutoOptimizeSection,
 	BrowserSection,
 	ConductorProfileSection,
 	GitHubCliSection,
@@ -724,9 +725,15 @@ export const GENERAL_SECTIONS: readonly SettingsSectionDef[] = [
 		Component: Privacy,
 	},
 	{
+		key: 'selfImproveLoop',
+		settingIds: ['general-self-improve-loop'],
+		Component: AutoOptimizeSection,
+	},
+	{
 		key: 'browser',
 		settingIds: [
 			'general-browser',
+			'general-share-browser-session',
 			'general-html-double-click',
 			'general-browser-keepalive',
 			'general-design-mode-collapse-panels',

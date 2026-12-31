@@ -13,6 +13,10 @@ import { DEFAULT_CUE_HISTORY_RETENTION_DAYS } from '../../shared/cue/retention';
 import { DEFAULT_QUICK_CHAT_SETTINGS } from '../../shared/quickChat';
 import { DEFAULT_THROUGHPUT_GAUGE_SETTINGS } from '../../shared/throughputGauge';
 import { DEFAULT_OMP_WORKBENCH_SETTINGS } from '../../shared/ompWorkbench';
+import {
+	DEFAULT_SELF_IMPROVE_MAX_REFINEMENTS,
+	DEFAULT_SELF_IMPROVE_MODE,
+} from '../../shared/selfImprove';
 
 import type {
 	MaestroSettings,
@@ -193,6 +197,9 @@ export const SETTINGS_DEFAULTS: MaestroSettings = {
 	encoreFeatures: { ...ENCORE_FEATURE_DEFAULTS },
 	cueHistoryRetentionDays: DEFAULT_CUE_HISTORY_RETENTION_DAYS,
 	groupCueEntries: true,
+	shareBrowserSession: true,
+	selfImproveMode: DEFAULT_SELF_IMPROVE_MODE,
+	selfImproveMaxRefinements: DEFAULT_SELF_IMPROVE_MAX_REFINEMENTS,
 };
 
 export const SESSIONS_DEFAULTS: SessionsData = {

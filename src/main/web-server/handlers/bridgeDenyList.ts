@@ -59,6 +59,7 @@ const METHODS: Record<string, string> = {
 	// DQL and note embeds (DV-14). DataviewJS reads, the trust list, and opening Obsidian stay desktop and
 	// CLI only.
 	dataview: 'noteEmbed query queryInline rebuild status',
+	devServer: 'detect expose getLogs list resolveUrl start stop stopAll',
 	'director-notes':
 		'generateSynopsis getGraphData getOffsetForTimestamp getRichOverviewStats getUnifiedHistory',
 	documentGraph: 'unwatchFolder watchFolder',
@@ -107,6 +108,8 @@ const METHODS: Record<string, string> = {
 	// The conversation only. The window (show, pin, size, text zoom) and the engine's own reports
 	// (snapshot, saveRecent) stay with the desktop.
 	quickChat: 'command getRecents getSnapshot',
+	selfImprove:
+		'addRule clearHistory deleteRule distillNow getState polishNow rollback setPaused togglePinRule',
 	sessions:
 		'editEnvVars getActiveSessionId getAll getBootstrap getDeferredContent getEnvVars getFileTabContent setActiveSessionId setAll setMany',
 	settings: 'addTotalActiveTimeMs get getAll set markDidYouKnowTipSeen',
@@ -149,6 +152,7 @@ const EVENTS: Record<string, string> = {
 	curtains: 'changed',
 	cuePolicy: 'escalationOpened escalationResolved',
 	dataview: 'changed',
+	devServer: 'changed',
 	'director-notes': 'synopsisProgress',
 	documentGraph: 'filesChanged',
 	// The peer mirror's pushes, station link updates, and read-only Federation status events.
@@ -170,6 +174,7 @@ const EVENTS: Record<string, string> = {
 	// is mirrored intentionally so host-created Concerto panels remain visible.
 	remote:
 		'movement cadenza cadenzaFlash cadenzaHidden notifyToast notifyCenterFlash autoRunStateMirror',
+	selfImprove: 'changed',
 	sessions: 'lifecycleSync transcriptSync transcriptCommitted',
 	settings: 'externalChange',
 	// The SQLite viewer's Log refreshes when any client or the CLI writes.
